@@ -1,0 +1,30 @@
+{
+  "name": "webcam-lighting-test",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "predev": "node scripts/copy-mediapipe.mjs",
+    "dev": "vite",
+    "prebuild": "node scripts/copy-mediapipe.mjs",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "test:e2e": "python3 tests/e2e/make_fixtures.py test-results/fixtures test-results/portrait.jpg && node tests/e2e/run.mjs test-results/fixtures",
+    "fixtures:portrait": "mkdir -p test-results && curl -sSfL -o test-results/portrait.jpg https://storage.googleapis.com/mediapipe-assets/portrait.jpg"
+  },
+  "devDependencies": {
+    "typescript": "^7.0.2",
+    "vite": "^8.4.0",
+    "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "@fontsource-variable/bricolage-grotesque": "^5.3.0",
+    "@fontsource/atkinson-hyperlegible-next": "^5.3.0",
+    "@mediapipe/tasks-vision": "^1.2.3"
+  },
+  "engines": {
+    "node": ">=20.19"
+  }
+}

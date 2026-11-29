@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Webcam Lighting Test - Check Your Lighting Before a Call</title>
+    <meta
+      name="description"
+      content="Free, private webcam lighting test. See your camera live and get on-screen arrows and tips to fix dark, side-lit or backlit video before your call. Nothing leaves your browser."
+    />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#eef1f5" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#121926" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <script src="./theme-init.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <a class="brand" href="./" aria-label="Webcam Lighting Test home">
+        <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><circle cx="12" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="11" r="2.5" fill="currentColor"/><path d="M8 21h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <span>Webcam Lighting Test</span>
+      </a>
+      <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle dark mode" aria-pressed="false">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="currentColor"/></svg>
+      </button>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <!-- Landing -->
+      <section id="view-landing" class="view landing" aria-labelledby="landing-title">
+        <div class="hero">
+          <div class="hero-copy">
+            <h1 id="landing-title">Webcam Lighting Test - Test Your Devices Before a Call</h1>
+            <p class="value-prop">See how you really look on camera. Live arrows and tips show you where to move and what light to change, in under a minute.</p>
+            <div class="cta-row">
+              <button id="start-btn" class="btn btn-key btn-lg" type="button">Start Test</button>
+              <p class="sub-note">Free, no sign-up. Chrome, Edge, Firefox and Safari.</p>
+            </div>
+            <p class="privacy-note" role="note">
+              <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M12 2.5l7.5 2.8v5.9c0 4.7-3.2 8.8-7.5 10.3-4.3-1.5-7.5-5.6-7.5-10.3V5.3L12 2.5z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.5 12l2.4 2.4 4.6-4.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span><strong>Private by design.</strong> Your video is analyzed only inside this browser tab. Nothing is recorded, uploaded or stored.</span>
+            </p>
+          </div>
+
+          <figure class="light-study" aria-hidden="true">
+            <svg viewBox="0 0 400 400" role="presentation">
+              <defs>
+                <radialGradient id="ls-spill" cx="50%" cy="50%" r="50%">
+                  <stop offset="0" stop-color="var(--key)" stop-opacity="0.55" />
+                  <stop offset="1" stop-color="var(--key)" stop-opacity="0" />
+                </radialGradient>
+                <clipPath id="ls-face"><ellipse cx="200" cy="190" rx="70" ry="88" /></clipPath>
+              </defs>
+              <rect class="ls-bg" x="0" y="0" width="400" height="400" rx="28" />
+              <!-- viewfinder corners -->
+              <path class="ls-corner" d="M36 76V36h40M324 36h40v40M364 324v40h-40M76 364H36v-40" />
+              <!-- moving key light -->
+              <g class="ls-lamp">
+                <circle cx="0" cy="0" r="120" fill="url(#ls-spill)" />
+                <circle class="ls-bulb" cx="0" cy="0" r="16" />
+              </g>
+              <!-- subject -->
+              <path class="ls-body" d="M90 372c8-62 52-96 110-96s102 34 110 96z" />
+              <rect class="ls-neck" x="176" y="250" width="48" height="40" rx="14" />
+              <ellipse class="ls-skin" cx="200" cy="190" rx="70" ry="88" />
+              <g clip-path="url(#ls-face)">
+                <rect class="ls-shadow" x="200" y="90" width="80" height="200" />
+              </g>
+              <ellipse class="ls-oval" cx="200" cy="190" rx="92" ry="112" />
+              <!-- guidance chip -->
+              <g class="ls-chip">
+                <rect x="232" y="318" width="150" height="38" rx="19" />
+                <path d="M276 337h-22M262 329l-8 8 8 8" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+                <text x="286" y="342">Turn left</text>
+              </g>
+              <g class="ls-ready">
+                <rect x="262" y="318" width="120" height="38" rx="19" />
+                <text x="322" y="342" text-anchor="middle">Call-ready</text>
+              </g>
+            </svg>
+            <div class="ls-readout">
+              <span>Lighting score</span>
+              <span class="ls-score"><span class="ls-before">42</span><span class="ls-after">88</span></span>
+              <span class="ls-bar"><span></span></span>
+            </div>
+          </figure>
+        </div>
+
+        <ol class="how" aria-label="How it works">
+          <li><strong>Allow your camera</strong><span>Your browser asks first. Stop any time.</span></li>
+          <li><strong>Follow the arrows</strong><span>Move, turn, sit closer or farther back. Tips cover your light, distance and posture.</span></li>
+          <li><strong>Get to green</strong><span>A score of 80 or more means you are ready for the call.</span></li>
+        </ol>
+      </section>
+
+      <!-- Camera error -->
+      <section id="view-error" class="view card error-card" aria-labelledby="error-title" hidden>
+        <h2 id="error-title" tabindex="-1">Camera problem</h2>
+        <p id="error-body"></p>
+        <ul id="error-steps"></ul>
+        <div class="row">
+          <button id="retry-btn" class="btn btn-primary" type="button">Try again</button>
+          <button id="back-btn" class="btn" type="button">Back</button>
+        </div>
+      </section>
+
+      <!-- Live test -->
+      <section id="view-test" class="view test" aria-labelledby="test-title" hidden>
+        <h2 id="test-title" class="visually-hidden" tabindex="-1">Live lighting test</h2>
+        <div class="test-grid">
+          <div class="stage-wrap">
+            <div id="stage" class="stage" data-status="poor">
+              <video id="video" playsinline muted autoplay aria-label="Your camera preview (mirrored)"></video>
+              <div class="oval" id="oval" aria-hidden="true"></div>
+              <div id="arrow" class="arrow" hidden aria-hidden="true">
+                <svg class="ic-arrow" viewBox="0 0 48 48" width="56" height="56"><path d="M8 24h28M24 10l14 14-14 14" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <svg class="ic-closer" viewBox="0 0 48 48" width="56" height="56"><path d="M6 18V6h12M42 18V6H30M6 30v12h12M42 30v12H30M6 6l12 12M42 6L30 18M6 42l12-12M42 42L30 30" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <svg class="ic-back" viewBox="0 0 48 48" width="56" height="56"><path d="M18 6v12H6M30 6v12h12M18 42V30H6M30 42V30h12M6 6l12 12M42 6L30 18M6 42l12-12M42 42L30 30" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span id="arrow-label" class="arrow-label"></span>
+              </div>
+              <div id="ready-badge" class="ready-badge" hidden aria-hidden="true">Looks great, you're call-ready</div>
+              <div id="loading" class="stage-loading">Starting camera…</div>
+            </div>
+            <div class="stage-controls">
+              <label id="camera-select-wrap" class="select-wrap" hidden>
+                <span>Camera</span>
+                <select id="camera-select"></select>
+              </label>
+              <span id="face-status" class="face-status">Face detection: loading…</span>
+            </div>
+          </div>
+
+          <aside class="panel" aria-label="Lighting results">
+            <div class="score-block">
+              <div class="score-head">
+                <span>Lighting score</span>
+                <span><strong id="score-value">--</strong><span class="muted">/100</span></span>
+              </div>
+              <div id="score-meter" class="meter" role="meter" aria-label="Lighting score" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                <div id="score-fill" class="meter-fill"></div>
+              </div>
+              <p id="headline" class="headline">Analyzing your lighting…</p>
+              <p id="live" class="visually-hidden" aria-live="polite"></p>
+            </div>
+            <h3 class="panel-h">Tips</h3>
+            <ul id="tips" class="tips"></ul>
+            <dl class="facts">
+              <div><dt>Brightness</dt><dd id="fact-brightness">--</dd></div>
+              <div><dt>Light balance</dt><dd id="fact-balance">--</dd></div>
+              <div><dt>Background</dt><dd id="fact-background">--</dd></div>
+              <div><dt>Color</dt><dd id="fact-color">--</dd></div>
+            </dl>
+            <h3 class="panel-h">Framing</h3>
+            <dl class="facts">
+              <div><dt>Distance</dt><dd id="fact-distance">--</dd></div>
+              <div><dt>Eye line</dt><dd id="fact-eyeline">--</dd></div>
+              <div><dt>Position</dt><dd id="fact-position">--</dd></div>
+              <div><dt>Head</dt><dd id="fact-level">--</dd></div>
+            </dl>
+            <button id="finish-btn" class="btn btn-key btn-block" type="button">Finish and see results</button>
+          </aside>
+        </div>
+
+        <section class="card devices" aria-labelledby="devices-title">
+          <h3 id="devices-title">Quick device check</h3>
+          <div class="device-grid">
+            <div class="device">
+              <h4>Camera</h4>
+              <p><span id="cam-res">--</span> <span class="muted">at</span> <span id="cam-fps">--</span></p>
+              <p class="muted small" id="cam-name"></p>
+            </div>
+            <div class="device">
+              <h4>Microphone</h4>
+              <div id="mic-meter" class="meter small-meter" role="meter" aria-label="Microphone level" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="mic-fill" class="meter-fill mic"></div></div>
+              <button id="mic-btn" class="btn btn-sm" type="button">Test microphone</button>
+              <p id="mic-status" class="muted small" aria-live="polite"></p>
+            </div>
+            <div class="device">
+              <h4>Speakers</h4>
+              <button id="tone-btn" class="btn btn-sm" type="button">Play test tone</button>
+              <p id="tone-status" class="muted small" aria-live="polite">You should hear three short beeps.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="card setup" aria-labelledby="setup-title">
+          <h3 id="setup-title">Look professional on camera</h3>
+          <ul class="setup-list">
+            <li><strong>Camera at eye level.</strong> Raise your laptop on a few books so you look straight into the lens, not up or down at it.</li>
+            <li><strong>About an arm's length away.</strong> Roughly 50-75 cm from the camera, so your head and the top of your shoulders fill the frame.</li>
+            <li><strong>Eyes about a third of the way down.</strong> Leave a small gap above your head, without a big empty space.</li>
+            <li><strong>Sit up straight.</strong> Shoulders relaxed and square to the camera, head level.</li>
+            <li><strong>Look at the lens when you talk.</strong> It reads as eye contact. Move the call window close to the camera to make this easier.</li>
+            <li><strong>Light in front of you.</strong> Face a window or lamp, and keep bright windows out of the background.</li>
+            <li><strong>Simple background.</strong> A tidy wall or shelf is less distracting than a busy room.</li>
+          </ul>
+        </section>
+      </section>
+
+      <!-- Results -->
+      <section id="view-results" class="view card results" aria-labelledby="results-title" hidden>
+        <h2 id="results-title" tabindex="-1">Your results</h2>
+        <p id="results-line" class="results-line"></p>
+        <dl id="results-list" class="facts results-facts"></dl>
+        <div class="row">
+          <button id="again-btn" class="btn btn-primary" type="button">Test again</button>
+          <button id="copy-btn" class="btn" type="button">Copy summary</button>
+          <span id="copy-status" class="muted small" aria-live="polite"></span>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>All analysis runs on your device. No video, images or audio ever leave your browser.</p>
+    </footer>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
